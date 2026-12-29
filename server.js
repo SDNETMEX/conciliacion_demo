@@ -340,22 +340,30 @@ Responde en español, en formato JSON con esta estructura exacta (sin texto extr
 
 Sé específico. Menciona las causas principales y sugiere acciones concretas de tesorería.`;
 
-    console.log('🤖 Llamando a Ollama...');
-    const ollamaResp = await fetch(process.env.OLLAMA_URL, {
+    const model = process.env.AI_MODEL || 'deepseek/deepseek-v4.1-flash-1017';
+    const aiUrl = process.env.AI_URL || 'https://openrouter.ai/api/v1/chat/completions';
+    console.log(`🤖 Llamando a ${aiUrl} (${model})...`);
+    const aiResp = await fetch(aiUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${process.env.OPENROUTER_API_KEY}`,
+        'X-Title': 'conciliacion-recomendaciones',
+      },
       body: JSON.stringify({
-        model: process.env.OLLAMA_MODEL || 'llama3.2',
-        prompt,
-        stream: false,
+        model,
+        temperature: 0.3,
+        messages: [
+          { role: 'user', content: prompt },
+        ],
       }),
     });
 
-    if (!ollamaResp.ok) throw new Error(`Ollama respondió ${ollamaResp.status}`);
+    if (!aiResp.ok) throw new Error(`La IA respondió ${aiResp.status}`);
 
-    const ollamaData = await ollamaResp.json();
-    const respuestaTexto = ollamaData.response || '';
-    console.log('✅ Respuesta de Ollama recibida');
+    const aiData = await aiResp.json();
+    const respuestaTexto = aiData.choices?.[0]?.message?.content || '';
+    console.log('✅ Respuesta de IA recibida');
 
     let parsed;
     try {
@@ -394,7 +402,7 @@ Sé específico. Menciona las causas principales y sugiere acciones concretas de
         new Date().toISOString().slice(0, 7),
         parsed.resumen,
         JSON.stringify(parsed.recomendaciones),
-        process.env.OLLAMA_MODEL || 'llama3.2',
+        model,
       ]
     );
 
@@ -514,6 +522,6 @@ runMigrations(pool).then(() => app.listen(PORT, () => {
   console.log(`📁 Sirviendo frontend desde ./public`);
   console.log(`🌐 Webhook n8n: ${process.env.N8N_WEBHOOK_URL}`);
   console.log(`🗄️  Postgres: ${process.env.PG_DATABASE}@${process.env.PG_HOST}:${process.env.PG_PORT}`);
-  console.log(`🤖 Ollama: ${process.env.OLLAMA_URL} (${process.env.OLLAMA_MODEL})`);
+  console.log(`🤖 IA URL: ${process.env.AI_URL || 'https://openrouter.ai/api/v1/chat/completions'} (${process.env.AI_MODEL || 'deepseek/deepseek-v4.1-flash-1017'})`);
   console.log('============================================================');
 }));
