@@ -245,7 +245,7 @@ async function cargarIA() {
     content.classList.remove('hidden');
   } catch (err) {
     logAction(`ia: error generando analisis - ${err.message}`);
-    errBox.innerHTML = `<div class="ia-error-box">❌ <strong>Error:</strong> ${err.message}<br><small>Asegúrate de que Ollama esté corriendo: <code>ollama serve</code></small></div>`;
+    errBox.innerHTML = `<div class="ia-error-box">❌ <strong>Error:</strong> ${err.message}</div>`;
   } finally {
     loading.classList.add('hidden');
     btn.disabled = false;

@@ -370,7 +370,7 @@ Sé específico. Menciona las causas principales y sugiere acciones concretas de
       const match = respuestaTexto.match(/\{[\s\S]*\}/);
       parsed = match ? JSON.parse(match[0]) : null;
     } catch (e) {
-      console.warn('No se pudo parsear JSON de Ollama:', e.message);
+      console.warn('No se pudo parsear JSON de la IA:', e.message);
       parsed = null;
     }
 
@@ -411,7 +411,7 @@ Sé específico. Menciona las causas principales y sugiere acciones concretas de
       recomendaciones: parsed.recomendaciones,
       quick_wins: parsed.quick_wins || [],
       riesgos: parsed.riesgos || [],
-      modelo: process.env.OLLAMA_MODEL || 'llama3.2',
+      modelo: process.env.AI_MODEL || 'deepseek/deepseek-v4.1-flash-1017',
       causas,
       total,
       conciliados,
