@@ -1,7 +1,7 @@
 {
   "name": "conciliacion-de-pagos",
   "version": "1.0.0",
-  "description": "Demo de conciliación de pagos con OCR + n8n + Postgres + Ollama",
+  "description": "Demo de conciliación de pagos con OCR + n8n + Postgres + IA",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
